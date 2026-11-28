@@ -17,9 +17,60 @@
     <meta property="og:title" content="Martin Šrámek | Grafik & Vývojář">
     <meta property="og:description" content="Tvorba videí, grafického designu a zakázkového hardwaru pod jednou střechou. Podívejte se na mé projekty.">
     <meta property="og:url" content="https://martinsram3k.github.io/">
+    <meta property="og:image" content="https://martinsram3k.github.io/hero_img.png">
     <meta property="og:site_name" content="Martin Šrámek">
     <meta property="profile:first_name" content="Martin">
     <meta property="profile:last_name" content="Šrámek">
+    
+    <!-- International & Canonical Tags -->
+    <link rel="canonical" href="https://martinsram3k.github.io/">
+    <link rel="alternate" hreflang="cs" href="https://martinsram3k.github.io/">
+    <link rel="alternate" hreflang="en" href="https://martinsram3k.github.io/en.html">
+    <link rel="alternate" hreflang="x-default" href="https://martinsram3k.github.io/">
+
+    <!-- JSON-LD Structured Data / Schema.org -->
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "LocalBusiness",
+      "name": "Martin Šrámek",
+      "image": "https://martinsram3k.github.io/hero_img.png",
+      "@id": "https://martinsram3k.github.io/#localbusiness",
+      "url": "https://martinsram3k.github.io/",
+      "priceRange": "$$",
+      "address": {
+        "@type": "PostalAddress",
+        "streetAddress": "Tržiště 513",
+        "addressLocality": "Přibyslav",
+        "postalCode": "582 22",
+        "addressCountry": "CZ"
+      },
+      "geo": {
+        "@type": "GeoCoordinates",
+        "latitude": 49.5767,
+        "longitude": 15.7381
+      },
+      "openingHoursSpecification": {
+        "@type": "OpeningHoursSpecification",
+        "dayOfWeek": [
+          "Monday",
+          "Tuesday",
+          "Wednesday",
+          "Thursday",
+          "Friday"
+        ],
+        "opens": "09:00",
+        "closes": "17:00"
+      },
+      "sameAs": [
+        "https://www.instagram.com/martin.sram3k",
+        "https://www.instagram.com/tisicikoruna/",
+        "https://www.wafk.cz/"
+      ],
+      "knowsAbout": ["Video editing", "Graphic design", "Web development", "PCB design", "IoT", "Arduino", "ESP32", "3D printing"],
+      "description": "Osobní portfolio Martina Šrámka. Grafik, video editor a vývojář specializující se na střih videí, design a zakázkový hardware."
+    }
+    </script>
     
     <!-- CSS & Fonts -->
     <link rel="icon" type="image/png" href="favicon.png">
@@ -69,38 +120,66 @@
     <main>
         <!-- ==================== HERO SECTION ==================== -->
         <section id="domu" class="hero-section">
-            <div class="hero-bg-text">MS.</div>
-            <div class="hero-container">
+            <div class="hero-container centered-hero split-hero">
                 <!-- Text Content -->
-                <div class="hero-content animate-on-scroll">
-                    <p class="hero-tag">Freelance Creative Developer</p>
+                <div class="hero-content hero-intro">
                     <h1 class="hero-title">Martin Šrámek</h1>
                     <p class="hero-subtitle">
-                        Video <span>•</span> Grafika <span>•</span> Web <span>•</span> Hardware <span>•</span> Custom PCB
+                        Video <span>•</span> Foto <span>•</span> Sociální&nbsp;sítě <span>•</span> Grafika <span>•</span> Weby
                     </p>
-                    <p class="hero-description">
-                        „Zachycuji momenty, emoce a atmosféru skrz video, design a moderní technologie tak, aby každý projekt vyprávěl svůj vlastní příběh.“
-                    </p>
+                    <p class="hero-lead">Natočím, nafotím a navrhnu obsah, díky kterému si vaši akci, firmu nebo školu lidi zapamatují. Od aftermovie a reels přes správu sociálních sítí po plakát a web.</p>
                     <div class="hero-buttons">
-                        <a href="#portfolio" class="btn-accent">
-                            Prohlédnout portfolio
-                            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <a href="#kontakt" class="btn-accent">
+                            Nezávazně poptat
+                            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
                                 <path d="M5 12h14M13 6l6 6-6 6"></path>
                             </svg>
                         </a>
-                        <a href="#kontakt" class="btn-ghost">Kontakt</a>
+                        <a href="#portfolio" class="btn-ghost">Prohlédnout portfolio</a>
                     </div>
                 </div>
 
-                <!-- Portrait Photo -->
-                <div class="animate-on-scroll animate-delay-1">
-                    <div class="hero-image-wrapper">
-                        <img src="DSC01823-Edit.jpg" alt="Martin Šrámek — Creative Developer">
-                        <div class="hero-image-gradient"></div>
+                <!-- Bottom Interactive Portrait with floating cards -->
+                <div class="hero-media-container hero-intro hero-intro-delay">
+                    <!-- Background radial waves/rings -->
+                    <div class="hero-bg-rings">
+                        <div class="ring ring-1"></div>
+                        <div class="ring ring-2"></div>
+                        <div class="ring ring-3"></div>
+                    </div>
+                    
+                    <!-- Decorative Stars -->
+                    <div class="deco-star star-left">★</div>
+                    <div class="deco-star star-right">✦</div>
+
+                    <!-- Centered Photo -->
+                    <div class="hero-portrait-wrapper">
+                        <img src="hero_img.webp"
+                             srcset="hero_img-700.webp 700w, hero_img.webp 1100w"
+                             sizes="(max-width: 768px) 380px, 660px"
+                             width="1100" height="1100"
+                             fetchpriority="high" decoding="async"
+                             alt="Martin Šrámek – video, foto a grafika">
                     </div>
                 </div>
             </div>
             <div class="scroll-indicator">scroll</div>
+        </section>
+
+        <!-- ==================== CLIENTS STRIP ==================== -->
+        <section class="clients-strip" aria-label="Klienti">
+            <p class="clients-strip-label">Spolupracoval jsem s</p>
+            <ul class="clients-strip-list">
+                <li><a href="https://dejlove.cz/" target="_blank" rel="noopener">DejLOVE</a></li>
+                <li><a href="https://www.aco.cz/" target="_blank" rel="noopener">ACO Industries</a></li>
+                <li><a href="https://mimoosnovy.cz/" target="_blank" rel="noopener">Mimo Osnovy</a></li>
+                <li><a href="https://www.stredniskola.com/" target="_blank" rel="noopener">SCMSD</a></li>
+                <li><a href="https://www.wafk.cz/" target="_blank" rel="noopener">WAFK</a></li>
+                <li><a href="https://leapparkour.cz/" target="_blank" rel="noopener">LEAP Parkour</a></li>
+                <li><a href="https://www.disoa.cz/" target="_blank" rel="noopener">DISOA</a></li>
+                <li><a href="https://www.instagram.com/tisicikoruna/" target="_blank" rel="noopener">Tisícikoruna</a></li>
+                <li><a href="https://www.e-kafe.cz/" target="_blank" rel="noopener">e-kafe.cz</a></li>
+            </ul>
         </section>
 
         <!-- ==================== ABOUT SECTION ==================== -->
@@ -705,7 +784,7 @@
         <p>© 2026 Martin Šrámek. Všechna práva vyhrazena.</p>
     </footer>
 
-    <script src="script.js?v=1.1"></script>
+    <script src="script.js?v=1.2"></script>
 
 </body>
 
