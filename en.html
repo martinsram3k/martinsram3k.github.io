@@ -17,9 +17,60 @@
     <meta property="og:title" content="Martin Šrámek | Graphic Designer & Developer">
     <meta property="og:description" content="Creating videos, graphic design and custom hardware under one roof. Check out my projects.">
     <meta property="og:url" content="https://martinsram3k.github.io/en.html">
+    <meta property="og:image" content="https://martinsram3k.github.io/hero_img.png">
     <meta property="og:site_name" content="Martin Šrámek">
     <meta property="profile:first_name" content="Martin">
     <meta property="profile:last_name" content="Šrámek">
+    
+    <!-- International & Canonical Tags -->
+    <link rel="canonical" href="https://martinsram3k.github.io/en.html">
+    <link rel="alternate" hreflang="cs" href="https://martinsram3k.github.io/">
+    <link rel="alternate" hreflang="en" href="https://martinsram3k.github.io/en.html">
+    <link rel="alternate" hreflang="x-default" href="https://martinsram3k.github.io/">
+
+    <!-- JSON-LD Structured Data / Schema.org -->
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "LocalBusiness",
+      "name": "Martin Šrámek",
+      "image": "https://martinsram3k.github.io/hero_img.png",
+      "@id": "https://martinsram3k.github.io/en.html#localbusiness",
+      "url": "https://martinsram3k.github.io/en.html",
+      "priceRange": "$$",
+      "address": {
+        "@type": "PostalAddress",
+        "streetAddress": "Tržiště 513",
+        "addressLocality": "Přibyslav",
+        "postalCode": "582 22",
+        "addressCountry": "CZ"
+      },
+      "geo": {
+        "@type": "GeoCoordinates",
+        "latitude": 49.5767,
+        "longitude": 15.7381
+      },
+      "openingHoursSpecification": {
+        "@type": "OpeningHoursSpecification",
+        "dayOfWeek": [
+          "Monday",
+          "Tuesday",
+          "Wednesday",
+          "Thursday",
+          "Friday"
+        ],
+        "opens": "09:00",
+        "closes": "17:00"
+      },
+      "sameAs": [
+        "https://www.instagram.com/martin.sram3k",
+        "https://www.instagram.com/tisicikoruna/",
+        "https://www.wafk.cz/"
+      ],
+      "knowsAbout": ["Video editing", "Graphic design", "Web development", "PCB design", "IoT", "Arduino", "ESP32", "3D printing"],
+      "description": "Personal portfolio of Martin Šrámek. Graphic designer, video editor, and developer specializing in video editing, design and custom hardware."
+    }
+    </script>
     
     <!-- CSS & Fonts -->
     <link rel="icon" type="image/png" href="favicon.png">
@@ -69,17 +120,12 @@
     <main>
         <!-- ==================== HERO SECTION ==================== -->
         <section id="domu" class="hero-section">
-            <div class="hero-bg-text">MS.</div>
-            <div class="hero-container">
+            <div class="hero-container centered-hero">
                 <!-- Text Content -->
                 <div class="hero-content animate-on-scroll">
-                    <p class="hero-tag">Freelance Creative Developer</p>
                     <h1 class="hero-title">Martin Šrámek</h1>
                     <p class="hero-subtitle">
                         Video <span>•</span> Graphics <span>•</span> Web <span>•</span> Hardware <span>•</span> Custom PCB
-                    </p>
-                    <p class="hero-description">
-                        "I capture moments, emotions, and atmosphere through video, design, and modern technology to make every project tell its own story."
                     </p>
                     <div class="hero-buttons">
                         <a href="#portfolio" class="btn-accent">
@@ -92,11 +138,48 @@
                     </div>
                 </div>
 
-                <!-- Portrait Photo -->
-                <div class="animate-on-scroll animate-delay-1">
-                    <div class="hero-image-wrapper">
-                        <img src="DSC01823-Edit.jpg" alt="Martin Šrámek — Creative Developer">
-                        <div class="hero-image-gradient"></div>
+                <!-- Bottom Interactive Portrait with floating cards -->
+                <div class="hero-media-container animate-on-scroll animate-delay-1">
+                    <!-- Background radial waves/rings -->
+                    <div class="hero-bg-rings">
+                        <div class="ring ring-1"></div>
+                        <div class="ring ring-2"></div>
+                        <div class="ring ring-3"></div>
+                    </div>
+                    
+                    <!-- Decorative Stars -->
+                    <div class="deco-star star-left">★</div>
+                    <div class="deco-star star-right">✦</div>
+                    
+                    <!-- Left Floating Card -->
+                    <div class="floating-card card-left">
+                        <div class="card-rating">
+                            <span class="rating-value">5.0</span>
+                            <div class="rating-stars">
+                                <span class="star-icon">★</span>
+                                <span class="star-icon">★</span>
+                                <span class="star-icon">★</span>
+                                <span class="star-icon">★</span>
+                                <span class="star-icon">★</span>
+                            </div>
+                        </div>
+                        <p class="card-text">Client satisfaction with delivered work</p>
+                    </div>
+
+                    <!-- Centered Photo -->
+                    <div class="hero-portrait-wrapper">
+                        <img src="hero_img.png" alt="Martin Šrámek — Creative Developer">
+                    </div>
+
+                    <!-- Right Floating Card -->
+                    <div class="floating-card card-right">
+                        <div class="card-avatars">
+                            <div class="avatar">LO</div>
+                            <div class="avatar">JČ</div>
+                            <div class="avatar">W</div>
+                        </div>
+                        <div class="card-stat">50+</div>
+                        <p class="card-text">Completed commissions & video projects</p>
                     </div>
                 </div>
             </div>
