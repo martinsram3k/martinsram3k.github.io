@@ -18,7 +18,7 @@ const observerCallback = (entries) => {
       let activeId = "";
       if (sectionId === "domu") activeId = "home-button";
       if (sectionId === "o-mne") activeId = "about-button";
-      if (sectionId === "portfolio") activeId = "portfolio-button";
+      if (sectionId === "portfolio" || sectionId === "relax-zen") activeId = "portfolio-button";
       if (sectionId === "kontakt") activeId = "contact-button";
 
       if (activeId) {
@@ -112,7 +112,7 @@ window.addEventListener("load", () => {
     portfolioItems.forEach((item) => {
       const itemCategory = item.getAttribute("data-category");
       const isCta = (itemCategory === "cta");
-      const matchesFilter = (category === "vse" || itemCategory === category);
+      const matchesFilter = (category === "vse" || itemCategory.split(" ").includes(category));
       const shouldShow = matchesFilter || isCta;
 
       if (shouldShow) {
@@ -395,7 +395,7 @@ function initScrollParallax() {
  * 10. 3D TILT EFFECT
  */
 function initTiltEffect() {
-  const tiltElements = document.querySelectorAll(".portfolio-item, .category-card, .hero-image-wrapper, .about-image-wrapper, .contact-form, .billing-card");
+  const tiltElements = document.querySelectorAll(".portfolio-item, .category-card, .hero-media-container, .about-image-wrapper, .contact-form, .billing-card");
 
   tiltElements.forEach(el => {
     let rect = null;
@@ -421,10 +421,17 @@ function initTiltEffect() {
       const media = el.querySelector("img, video, iframe, .category-card-bg");
       const title = el.querySelector("h3, .category-card-title");
       const desc = el.querySelector("p, .category-card-desc");
+      const cards = el.querySelectorAll(".floating-card");
 
       if (media) media.style.transform = `translateZ(20px) scale(1.02)`;
       if (title) title.style.transform = `translateZ(35px)`;
       if (desc) desc.style.transform = `translateZ(15px)`;
+      
+      if (cards.length > 0) {
+        cards.forEach(card => {
+          card.style.transform = `translateZ(45px)`;
+        });
+      }
     });
 
     el.style.transition = "transform 0.15s ease-out";
@@ -437,6 +444,7 @@ function initTiltEffect() {
       const media = el.querySelector("img, video, iframe, .category-card-bg");
       const title = el.querySelector("h3, .category-card-title");
       const desc = el.querySelector("p, .category-card-desc");
+      const cards = el.querySelectorAll(".floating-card");
 
       if (media) {
         media.style.transition = "transform 0.5s ease-out";
@@ -444,6 +452,44 @@ function initTiltEffect() {
       }
       if (title) title.style.transform = `translateZ(0px)`;
       if (desc) desc.style.transform = `translateZ(0px)`;
+      
+      if (cards.length > 0) {
+        cards.forEach(card => {
+          card.style.transition = "transform 0.5s ease-out";
+          card.style.transform = `translateZ(0px)`;
+        });
+      }
     });
   });
 }
+
+/**
+ * HERO: nadpis ve stejné výšce jako hlava na fotce (jen desktop, text vlevo / fotka vpravo)
+ * Hlava začíná ~3,9 % od horního okraje hero_img.webp. Bez JS platí přibližné CSS.
+ */
+(function alignHeroTextWithHead() {
+  const HEAD_TOP = 0.039;
+  const content = document.querySelector(".split-hero .hero-content");
+  const title = document.querySelector(".split-hero .hero-title");
+  const img = document.querySelector(".split-hero .hero-portrait-wrapper img");
+  if (!content || !title || !img) return;
+
+  const align = () => {
+    content.style.paddingBottom = "";
+    if (!window.matchMedia("(min-width: 901px)").matches) return;
+    const imgRect = img.getBoundingClientRect();
+    if (!imgRect.height) return;
+    const headTop = imgRect.top + imgRect.height * HEAD_TOP;
+    const diff = title.getBoundingClientRect().top - headTop;
+    const current = parseFloat(getComputedStyle(content).paddingBottom) || 0;
+    content.style.paddingBottom = Math.max(0, current + diff) + "px";
+  };
+
+  if (img.complete) align(); else img.addEventListener("load", align);
+  let t;
+  window.addEventListener("resize", () => { clearTimeout(t); t = setTimeout(align, 100); });
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(align);
+  // měřit až po úvodní animaci (posun o 24 px by zkreslil výsledek)
+  content.addEventListener("animationend", align);
+  img.closest(".hero-media-container")?.addEventListener("animationend", align);
+})();
