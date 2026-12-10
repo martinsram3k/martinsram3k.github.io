@@ -395,6 +395,7 @@ function initScrollParallax() {
  * 10. 3D TILT EFFECT
  */
 function initTiltEffect() {
+  if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
   const tiltElements = document.querySelectorAll(".portfolio-item, .category-card, .hero-media-container, .about-image-wrapper, .contact-form, .billing-card");
 
   tiltElements.forEach(el => {
@@ -413,23 +414,25 @@ function initTiltEffect() {
       const width = rect.width;
       const height = rect.height;
 
-      const rotateX = ((y / height) - 0.5) * -8; // Slightly stronger tilt for premium feel
-      const rotateY = ((x / width) - 0.5) * 8;
+      // Jemný náklon: max ±1,5° (široké karty ±0,6°)
+      const maxTilt = width > 700 ? 1.2 : 3;
+      const rotateX = ((y / height) - 0.5) * -maxTilt;
+      const rotateY = ((x / width) - 0.5) * maxTilt;
 
-      el.style.transform = `perspective(1000px) rotateX(${rotateX}deg) rotateY(${rotateY}deg) scale3d(1.02, 1.02, 1.02)`;
+      el.style.transform = `perspective(1400px) rotateX(${rotateX}deg) rotateY(${rotateY}deg) scale3d(1.005, 1.005, 1)`;
 
       const media = el.querySelector("img, video, iframe, .category-card-bg");
       const title = el.querySelector("h3, .category-card-title");
       const desc = el.querySelector("p, .category-card-desc");
       const cards = el.querySelectorAll(".floating-card");
 
-      if (media) media.style.transform = `translateZ(20px) scale(1.02)`;
-      if (title) title.style.transform = `translateZ(35px)`;
-      if (desc) desc.style.transform = `translateZ(15px)`;
+      if (media) media.style.transform = `translateZ(6px)`;
+      if (title) title.style.transform = `translateZ(10px)`;
+      if (desc) desc.style.transform = `translateZ(4px)`;
       
       if (cards.length > 0) {
         cards.forEach(card => {
-          card.style.transform = `translateZ(45px)`;
+          card.style.transform = `translateZ(14px)`;
         });
       }
     });
@@ -439,7 +442,7 @@ function initTiltEffect() {
     el.addEventListener("mouseleave", () => {
       rect = null;
       el.style.transition = "transform 0.5s ease-out";
-      el.style.transform = `perspective(1000px) rotateX(0deg) rotateY(0deg) scale3d(1, 1, 1)`;
+      el.style.transform = `perspective(1400px) rotateX(0deg) rotateY(0deg) scale3d(1, 1, 1)`;
 
       const media = el.querySelector("img, video, iframe, .category-card-bg");
       const title = el.querySelector("h3, .category-card-title");
