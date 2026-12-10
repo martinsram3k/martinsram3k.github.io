@@ -18,7 +18,7 @@ const observerCallback = (entries) => {
       let activeId = "";
       if (sectionId === "domu") activeId = "home-button";
       if (sectionId === "o-mne") activeId = "about-button";
-      if (sectionId === "portfolio") activeId = "portfolio-button";
+      if (sectionId === "portfolio" || sectionId === "relax-zen") activeId = "portfolio-button";
       if (sectionId === "kontakt") activeId = "contact-button";
 
       if (activeId) {

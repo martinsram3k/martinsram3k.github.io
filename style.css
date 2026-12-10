@@ -2262,3 +2262,168 @@ footer p {
     scroll-snap-align: start;
   }
 }
+
+.feature-more {
+  display: inline-block;
+  margin-top: 18px;
+  color: var(--primary-color);
+  font-weight: 600;
+  font-size: 14px;
+  text-decoration: none;
+}
+.feature-more:hover { text-decoration: underline; text-underline-offset: 3px; }
+
+/* ===== Případová studie: Relax Zen ===== */
+.case-study {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 40px 24px 100px;
+  scroll-margin-top: 90px;
+}
+
+.case-head {
+  max-width: 720px;
+  margin-bottom: 40px;
+}
+
+.case-lead {
+  color: var(--text-color-muted);
+  font-size: 18px;
+  line-height: 1.6;
+  margin: 16px 0 24px;
+}
+
+.case-tiles {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 20px;
+  margin-bottom: 40px;
+}
+
+.case-tile {
+  background: var(--surface-color);
+  border: 1px solid var(--line-color);
+  border-radius: 16px;
+  padding: 24px;
+}
+
+.case-tile .material-symbols-outlined {
+  color: var(--primary-color);
+  font-size: 28px;
+}
+
+.case-tile h3 {
+  font-family: var(--font-display);
+  font-size: 19px;
+  margin: 12px 0 8px;
+}
+
+.case-tile p {
+  color: var(--text-color-muted);
+  font-size: 14px;
+  line-height: 1.55;
+  margin: 0;
+}
+
+.case-block {
+  background: var(--surface-color);
+  border: 1px solid var(--line-color);
+  border-radius: 16px;
+  padding: 28px;
+  margin-bottom: 20px;
+}
+
+.case-block-split {
+  display: grid;
+  grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr);
+  gap: 28px;
+}
+
+.case-block-title {
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--text-color-muted);
+  margin: 0 0 16px;
+}
+
+.case-browser {
+  display: block;
+  border-radius: 12px;
+  overflow: hidden;
+  border: 1px solid var(--line-color);
+  transition: transform 0.3s ease;
+}
+.case-browser:hover { transform: translateY(-3px); }
+
+.case-browser-bar {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 10px 14px;
+  background: #1b1b20;
+}
+.case-browser-bar i {
+  width: 10px; height: 10px; border-radius: 50%;
+  background: #3a3a42;
+}
+.case-browser-bar em {
+  font-style: normal;
+  font-size: 12px;
+  color: #9a9aa5;
+  margin-left: 10px;
+}
+
+.case-browser img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.case-reels {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 10px;
+}
+
+.case-reels video {
+  width: 100%;
+  aspect-ratio: 9 / 16;
+  object-fit: cover;
+  border-radius: 10px;
+  background: #000;
+  display: block;
+}
+
+.case-ads {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 14px;
+}
+
+.case-ads img {
+  width: 100%;
+  height: auto;
+  border-radius: 10px;
+  display: block;
+}
+
+@media (max-width: 1024px) {
+  .case-tiles { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .case-block-split { grid-template-columns: 1fr; }
+}
+
+@media (max-width: 640px) {
+  .case-study { padding: 20px 16px 72px; }
+  .case-tiles { grid-template-columns: 1fr; gap: 12px; }
+  .case-block { padding: 18px; }
+  .case-reels, .case-ads {
+    grid-auto-flow: column;
+    grid-template-columns: none;
+    grid-auto-columns: 62%;
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+  }
+  .case-reels video, .case-ads img { scroll-snap-align: start; }
+}
