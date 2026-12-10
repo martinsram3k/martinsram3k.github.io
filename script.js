@@ -3,7 +3,9 @@
  */
 const observerOptions = {
   root: null,
-  threshold: 0.3, // Activates when 30% of the section is visible
+  // Aktivní je sekce, která protíná střed obrazovky (funguje i pro velmi vysoké sekce)
+  rootMargin: "-50% 0px -50% 0px",
+  threshold: 0,
 };
 
 const observerCallback = (entries) => {
@@ -495,4 +497,71 @@ function initTiltEffect() {
   // měřit až po úvodní animaci (posun o 24 px by zkreslil výsledek)
   content.addEventListener("animationend", align);
   img.closest(".hero-media-container")?.addEventListener("animationend", align);
+})();
+
+/**
+ * 11. HORIZONTÁLNÍ SCROLL (případová studie Relax Zen)
+ * Na desktopu se pás přišpendlí a posouvá do strany podle svislého scrollu.
+ * Na mobilu a při prefers-reduced-motion zůstane pás na posouvání prstem.
+ */
+(function initHorizontalScroll() {
+  const wrappers = document.querySelectorAll("[data-hscroll]");
+  if (!wrappers.length) return;
+
+  const desktop = window.matchMedia("(min-width: 901px)");
+  const reduced = window.matchMedia("(prefers-reduced-motion: reduce)");
+
+  const items = [...wrappers].map((wrap) => ({
+    wrap,
+    track: wrap.querySelector(".hscroll-track"),
+    bar: wrap.querySelector(".hscroll-progress span"),
+    hint: wrap.querySelector(".hscroll-hint"),
+    distance: 0,
+  }));
+
+  const layout = () => {
+    const pin = desktop.matches && !reduced.matches;
+    items.forEach((it) => {
+      it.wrap.classList.toggle("is-pinned", pin);
+      it.track.style.transform = "";
+      if (!pin) {
+        it.wrap.style.height = "";
+        it.distance = 0;
+        return;
+      }
+      it.distance = Math.max(0, it.track.scrollWidth - window.innerWidth);
+      it.wrap.style.height = `${window.innerHeight + it.distance}px`;
+    });
+    update();
+  };
+
+  let ticking = false;
+  const update = () => {
+    ticking = false;
+    items.forEach((it) => {
+      if (!it.distance) return;
+      const top = it.wrap.getBoundingClientRect().top;
+      const p = Math.min(1, Math.max(0, -top / it.distance));
+      it.track.style.transform = `translate3d(${-p * it.distance}px, 0, 0)`;
+      if (it.bar) it.bar.style.transform = `scaleX(${p})`;
+      if (it.hint) it.hint.style.opacity = p > 0.92 ? "0" : "1";
+    });
+  };
+
+  window.addEventListener("scroll", () => {
+    if (!ticking) {
+      ticking = true;
+      requestAnimationFrame(update);
+    }
+  }, { passive: true });
+
+  let resizeTimer;
+  window.addEventListener("resize", () => {
+    clearTimeout(resizeTimer);
+    resizeTimer = setTimeout(layout, 120);
+  });
+  desktop.addEventListener("change", layout);
+  reduced.addEventListener("change", layout);
+  window.addEventListener("load", layout);
+  layout();
 })();
