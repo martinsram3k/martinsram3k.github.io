@@ -3,7 +3,9 @@
  */
 const observerOptions = {
   root: null,
-  threshold: 0.3, // Activates when 30% of the section is visible
+  // Aktivní je sekce, která protíná střed obrazovky (funguje i pro velmi vysoké sekce)
+  rootMargin: "-50% 0px -50% 0px",
+  threshold: 0,
 };
 
 const observerCallback = (entries) => {
@@ -395,6 +397,7 @@ function initScrollParallax() {
  * 10. 3D TILT EFFECT
  */
 function initTiltEffect() {
+  if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
   const tiltElements = document.querySelectorAll(".portfolio-item, .category-card, .hero-media-container, .about-image-wrapper, .contact-form, .billing-card");
 
   tiltElements.forEach(el => {
@@ -413,23 +416,25 @@ function initTiltEffect() {
       const width = rect.width;
       const height = rect.height;
 
-      const rotateX = ((y / height) - 0.5) * -8; // Slightly stronger tilt for premium feel
-      const rotateY = ((x / width) - 0.5) * 8;
+      // Jemný náklon: max ±1,5° (široké karty ±0,6°)
+      const maxTilt = width > 700 ? 1.2 : 3;
+      const rotateX = ((y / height) - 0.5) * -maxTilt;
+      const rotateY = ((x / width) - 0.5) * maxTilt;
 
-      el.style.transform = `perspective(1000px) rotateX(${rotateX}deg) rotateY(${rotateY}deg) scale3d(1.02, 1.02, 1.02)`;
+      el.style.transform = `perspective(1400px) rotateX(${rotateX}deg) rotateY(${rotateY}deg) scale3d(1.005, 1.005, 1)`;
 
       const media = el.querySelector("img, video, iframe, .category-card-bg");
       const title = el.querySelector("h3, .category-card-title");
       const desc = el.querySelector("p, .category-card-desc");
       const cards = el.querySelectorAll(".floating-card");
 
-      if (media) media.style.transform = `translateZ(20px) scale(1.02)`;
-      if (title) title.style.transform = `translateZ(35px)`;
-      if (desc) desc.style.transform = `translateZ(15px)`;
+      if (media) media.style.transform = `translateZ(6px)`;
+      if (title) title.style.transform = `translateZ(10px)`;
+      if (desc) desc.style.transform = `translateZ(4px)`;
       
       if (cards.length > 0) {
         cards.forEach(card => {
-          card.style.transform = `translateZ(45px)`;
+          card.style.transform = `translateZ(14px)`;
         });
       }
     });
@@ -439,7 +444,7 @@ function initTiltEffect() {
     el.addEventListener("mouseleave", () => {
       rect = null;
       el.style.transition = "transform 0.5s ease-out";
-      el.style.transform = `perspective(1000px) rotateX(0deg) rotateY(0deg) scale3d(1, 1, 1)`;
+      el.style.transform = `perspective(1400px) rotateX(0deg) rotateY(0deg) scale3d(1, 1, 1)`;
 
       const media = el.querySelector("img, video, iframe, .category-card-bg");
       const title = el.querySelector("h3, .category-card-title");
@@ -492,4 +497,71 @@ function initTiltEffect() {
   // měřit až po úvodní animaci (posun o 24 px by zkreslil výsledek)
   content.addEventListener("animationend", align);
   img.closest(".hero-media-container")?.addEventListener("animationend", align);
+})();
+
+/**
+ * 11. HORIZONTÁLNÍ SCROLL (případová studie Relax Zen)
+ * Na desktopu se pás přišpendlí a posouvá do strany podle svislého scrollu.
+ * Na mobilu a při prefers-reduced-motion zůstane pás na posouvání prstem.
+ */
+(function initHorizontalScroll() {
+  const wrappers = document.querySelectorAll("[data-hscroll]");
+  if (!wrappers.length) return;
+
+  const desktop = window.matchMedia("(min-width: 901px)");
+  const reduced = window.matchMedia("(prefers-reduced-motion: reduce)");
+
+  const items = [...wrappers].map((wrap) => ({
+    wrap,
+    track: wrap.querySelector(".hscroll-track"),
+    bar: wrap.querySelector(".hscroll-progress span"),
+    hint: wrap.querySelector(".hscroll-hint"),
+    distance: 0,
+  }));
+
+  const layout = () => {
+    const pin = desktop.matches && !reduced.matches;
+    items.forEach((it) => {
+      it.wrap.classList.toggle("is-pinned", pin);
+      it.track.style.transform = "";
+      if (!pin) {
+        it.wrap.style.height = "";
+        it.distance = 0;
+        return;
+      }
+      it.distance = Math.max(0, it.track.scrollWidth - window.innerWidth);
+      it.wrap.style.height = `${window.innerHeight + it.distance}px`;
+    });
+    update();
+  };
+
+  let ticking = false;
+  const update = () => {
+    ticking = false;
+    items.forEach((it) => {
+      if (!it.distance) return;
+      const top = it.wrap.getBoundingClientRect().top;
+      const p = Math.min(1, Math.max(0, -top / it.distance));
+      it.track.style.transform = `translate3d(${-p * it.distance}px, 0, 0)`;
+      if (it.bar) it.bar.style.transform = `scaleX(${p})`;
+      if (it.hint) it.hint.style.opacity = p > 0.92 ? "0" : "1";
+    });
+  };
+
+  window.addEventListener("scroll", () => {
+    if (!ticking) {
+      ticking = true;
+      requestAnimationFrame(update);
+    }
+  }, { passive: true });
+
+  let resizeTimer;
+  window.addEventListener("resize", () => {
+    clearTimeout(resizeTimer);
+    resizeTimer = setTimeout(layout, 120);
+  });
+  desktop.addEventListener("change", layout);
+  reduced.addEventListener("change", layout);
+  window.addEventListener("load", layout);
+  layout();
 })();

@@ -36,7 +36,8 @@
 
 /* Base Styles */
 html, body {
-  overflow-x: hidden;
+  overflow-x: hidden; /* záloha pro starší prohlížeče */
+  overflow-x: clip; /* clip nevytvoří scroll kontejner, takže funguje position: sticky */
   scroll-behavior: smooth;
   margin: 0;
   padding: 0;
@@ -2325,19 +2326,7 @@ footer p {
   margin: 0;
 }
 
-.case-block {
-  background: var(--surface-color);
-  border: 1px solid var(--line-color);
-  border-radius: 16px;
-  padding: 28px;
-  margin-bottom: 20px;
-}
 
-.case-block-split {
-  display: grid;
-  grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr);
-  gap: 28px;
-}
 
 .case-block-title {
   font-size: 13px;
@@ -2381,49 +2370,139 @@ footer p {
   height: auto;
 }
 
-.case-reels {
-  display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 10px;
-}
 
-.case-reels video {
-  width: 100%;
-  aspect-ratio: 9 / 16;
-  object-fit: cover;
-  border-radius: 10px;
-  background: #000;
-  display: block;
-}
 
-.case-ads {
-  display: grid;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
-  gap: 14px;
-}
 
-.case-ads img {
-  width: 100%;
-  height: auto;
-  border-radius: 10px;
-  display: block;
-}
 
 @media (max-width: 1024px) {
   .case-tiles { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-  .case-block-split { grid-template-columns: 1fr; }
 }
 
 @media (max-width: 640px) {
   .case-study { padding: 20px 16px 72px; }
   .case-tiles { grid-template-columns: 1fr; gap: 12px; }
-  .case-block { padding: 18px; }
-  .case-reels, .case-ads {
-    grid-auto-flow: column;
-    grid-template-columns: none;
-    grid-auto-columns: 62%;
-    overflow-x: auto;
-    scroll-snap-type: x mandatory;
-  }
-  .case-reels video, .case-ads img { scroll-snap-align: start; }
+}
+
+/* ===== Horizontální scroll ukázek (Relax Zen) ===== */
+.hscroll {
+  --hs-h: min(520px, 62vh);
+  --hs-pad: max(24px, calc((100vw - 1200px) / 2 + 24px));
+  position: relative;
+  width: 100vw;
+  margin-left: calc(50% - 50vw);
+  overflow-x: clip;
+}
+
+.hscroll-track {
+  display: flex;
+  align-items: flex-end;
+  gap: 56px;
+  width: max-content;
+  padding: 0 var(--hs-pad);
+  will-change: transform;
+}
+
+.hs-panel {
+  margin: 0;
+  flex: none;
+}
+
+.hs-panel .case-block-title {
+  display: block;
+}
+
+.hs-web .case-browser {
+  width: calc(var(--hs-h) * 1.72);
+}
+
+.hs-row {
+  display: flex;
+  gap: 16px;
+}
+
+.hs-reels video {
+  height: var(--hs-h);
+  aspect-ratio: 9 / 16;
+  width: auto;
+  object-fit: cover;
+  border-radius: 14px;
+  background: #000;
+  display: block;
+}
+
+.hs-ads img {
+  height: calc(var(--hs-h) * 0.72);
+  width: auto;
+  aspect-ratio: 1;
+  border-radius: 14px;
+  display: block;
+}
+
+.hscroll-foot {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+  padding: 28px var(--hs-pad) 0;
+}
+
+.hscroll-progress {
+  flex: 1;
+  max-width: 320px;
+  height: 3px;
+  border-radius: 3px;
+  background: var(--line-color);
+  overflow: hidden;
+}
+
+.hscroll-progress span {
+  display: block;
+  height: 100%;
+  width: 100%;
+  background: var(--primary-color);
+  transform-origin: left;
+  transform: scaleX(0);
+}
+
+.hscroll-hint {
+  margin: 0;
+  font-size: 12px;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--text-color-muted);
+  transition: opacity 0.3s ease;
+}
+
+/* Přišpendlený režim (desktop, zapíná JS) */
+.hscroll.is-pinned .hscroll-sticky {
+  position: sticky;
+  top: 0;
+  height: 100vh;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  overflow: hidden;
+  padding-top: 70px; /* výška navigace */
+  box-sizing: border-box;
+}
+
+/* Bez JS / mobil / omezené animace: obyčejný pás na posouvání prstem */
+.hscroll:not(.is-pinned) {
+  --hs-h: min(440px, 70vh);
+}
+.hscroll:not(.is-pinned) .hscroll-sticky {
+  overflow-x: auto;
+  scroll-snap-type: x proximity;
+  -webkit-overflow-scrolling: touch;
+  padding-bottom: 8px;
+}
+.hscroll:not(.is-pinned) .hs-panel { scroll-snap-align: start; scroll-margin-left: var(--hs-pad); }
+.hscroll:not(.is-pinned) .hscroll-foot { display: none; }
+.hscroll:not(.is-pinned) .hscroll-track { align-items: center; }
+
+@media (max-width: 640px) {
+  .hscroll { --hs-pad: 16px; }
+  .hscroll:not(.is-pinned) { --hs-h: 380px; }
+  .hscroll-track { gap: 32px; }
+  .hs-web .case-browser { width: 84vw; }
+  .hs-row { gap: 10px; }
 }
