@@ -112,7 +112,7 @@ window.addEventListener("load", () => {
     portfolioItems.forEach((item) => {
       const itemCategory = item.getAttribute("data-category");
       const isCta = (itemCategory === "cta");
-      const matchesFilter = (category === "vse" || itemCategory === category);
+      const matchesFilter = (category === "vse" || itemCategory.split(" ").includes(category));
       const shouldShow = matchesFilter || isCta;
 
       if (shouldShow) {

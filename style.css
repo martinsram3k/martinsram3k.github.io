@@ -2169,3 +2169,96 @@ footer p {
   .clients-strip-list { gap: 12px 22px; }
   .clients-strip-list li { font-size: 17px; }
 }
+
+/* ===== Vybrané projekty (případové studie) ===== */
+.portfolio-item.portfolio-feature {
+  grid-column: 1 / -1;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.4fr);
+  gap: 32px;
+  align-items: center;
+  padding: 32px;
+}
+
+.feature-client {
+  color: var(--primary-color) !important;
+  font-size: 12px !important;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  margin-bottom: 8px;
+}
+
+.portfolio-feature h3 {
+  font-size: clamp(26px, 3vw, 38px);
+  margin-bottom: 12px;
+}
+
+.feature-list {
+  list-style: none;
+  padding: 0;
+  margin: 16px 0 0;
+  display: grid;
+  gap: 8px;
+}
+
+.feature-list li {
+  position: relative;
+  padding-left: 20px;
+  color: var(--text-color-muted);
+  font-size: 15px;
+  line-height: 1.5;
+}
+
+.feature-list li::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 0.6em;
+  width: 8px;
+  height: 8px;
+  border-radius: 3px;
+  background: var(--primary-color);
+}
+
+.feature-list a {
+  color: var(--text-color);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.feature-reels {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 12px;
+}
+
+.portfolio-item .feature-reels video,
+.portfolio-item video.video-vertical {
+  aspect-ratio: 9 / 16;
+  object-fit: cover;
+  background: #000;
+}
+
+.portfolio-item video.video-vertical {
+  max-height: 520px;
+  object-fit: contain;
+}
+
+@media (max-width: 900px) {
+  .portfolio-item.portfolio-feature {
+    grid-template-columns: 1fr;
+    padding: 20px;
+    gap: 20px;
+  }
+  .feature-reels {
+    grid-auto-flow: column;
+    grid-template-columns: none;
+    grid-auto-columns: 70%;
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+  }
+  .feature-reels video {
+    scroll-snap-align: start;
+  }
+}
