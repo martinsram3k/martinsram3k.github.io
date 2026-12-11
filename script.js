@@ -19,6 +19,7 @@ const observerCallback = (entries) => {
       // Set active link in nav
       let activeId = "";
       if (sectionId === "domu") activeId = "home-button";
+      if (sectionId === "sluzby") activeId = "services-button";
       if (sectionId === "o-mne") activeId = "about-button";
       if (sectionId === "portfolio" || sectionId === "relax-zen") activeId = "portfolio-button";
       if (sectionId === "kontakt") activeId = "contact-button";

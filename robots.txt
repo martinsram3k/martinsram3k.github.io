@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://martinsram3k.github.io/sitemap.xml
+Sitemap: https://www.sram3k.eu/sitemap.xml
