@@ -107,26 +107,27 @@
     <main>
         <!-- ==================== HERO SECTION ==================== -->
         <section id="domu" class="hero-section">
-            <div class="hero-container centered-hero">
+            <div class="hero-container centered-hero split-hero">
                 <!-- Text Content -->
-                <div class="hero-content animate-on-scroll">
+                <div class="hero-content hero-intro">
                     <h1 class="hero-title">Martin Šrámek</h1>
                     <p class="hero-subtitle">
-                        Video <span>•</span> Graphics <span>•</span> Web <span>•</span> Hardware <span>•</span> Custom PCB
+                        Video <span>•</span> Photo <span>•</span> Social&nbsp;media <span>•</span> Design <span>•</span> Websites
                     </p>
+                    <p class="hero-lead">I film, photograph and design content that makes people remember your event, company or school. From aftermovies and reels to social media management, posters and websites.</p>
                     <div class="hero-buttons">
-                        <a href="#portfolio" class="btn-accent">
-                            View Portfolio
-                            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <a href="#kontakt" class="btn-accent">
+                            Get a quote
+                            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
                                 <path d="M5 12h14M13 6l6 6-6 6"></path>
                             </svg>
                         </a>
-                        <a href="#kontakt" class="btn-ghost">Contact</a>
+                        <a href="#portfolio" class="btn-ghost">View portfolio</a>
                     </div>
                 </div>
 
                 <!-- Bottom Interactive Portrait with floating cards -->
-                <div class="hero-media-container animate-on-scroll animate-delay-1">
+                <div class="hero-media-container hero-intro hero-intro-delay">
                     <!-- Background radial waves/rings -->
                     <div class="hero-bg-rings">
                         <div class="ring ring-1"></div>
@@ -137,40 +138,36 @@
                     <!-- Decorative Stars -->
                     <div class="deco-star star-left">★</div>
                     <div class="deco-star star-right">✦</div>
-                    
-                    <!-- Left Floating Card -->
-                    <div class="floating-card card-left">
-                        <div class="card-rating">
-                            <span class="rating-value">5.0</span>
-                            <div class="rating-stars">
-                                <span class="star-icon">★</span>
-                                <span class="star-icon">★</span>
-                                <span class="star-icon">★</span>
-                                <span class="star-icon">★</span>
-                                <span class="star-icon">★</span>
-                            </div>
-                        </div>
-                        <p class="card-text">Client satisfaction with delivered work</p>
-                    </div>
 
                     <!-- Centered Photo -->
                     <div class="hero-portrait-wrapper">
-                        <img src="hero_img.png" alt="Martin Šrámek — Creative Developer">
-                    </div>
-
-                    <!-- Right Floating Card -->
-                    <div class="floating-card card-right">
-                        <div class="card-avatars">
-                            <div class="avatar">LO</div>
-                            <div class="avatar">JČ</div>
-                            <div class="avatar">W</div>
-                        </div>
-                        <div class="card-stat">50+</div>
-                        <p class="card-text">Completed commissions & video projects</p>
+                        <img src="hero_img.webp"
+                             srcset="hero_img-700.webp 700w, hero_img.webp 1100w"
+                             sizes="(max-width: 768px) 380px, 660px"
+                             width="1100" height="1100"
+                             fetchpriority="high" decoding="async"
+                             alt="Martin Šrámek – video, photo and design">
                     </div>
                 </div>
             </div>
             <div class="scroll-indicator">scroll</div>
+        </section>
+
+        <!-- ==================== CLIENTS STRIP ==================== -->
+        <section class="clients-strip" aria-label="Clients">
+            <p class="clients-strip-label">I have worked with</p>
+            <ul class="clients-strip-list">
+                <li><a href="https://dejlove.cz/" target="_blank" rel="noopener">DejLOVE</a></li>
+                <li><a href="https://www.aco.cz/" target="_blank" rel="noopener">ACO Industries</a></li>
+                <li><a href="https://mimoosnovy.cz/" target="_blank" rel="noopener">Mimo Osnovy</a></li>
+                <li><a href="https://www.stredniskola.com/" target="_blank" rel="noopener">SCMSD</a></li>
+                <li><a href="https://www.wafk.cz/" target="_blank" rel="noopener">WAFK</a></li>
+                <li><a href="https://leapparkour.cz/" target="_blank" rel="noopener">LEAP Parkour</a></li>
+                <li><a href="https://www.disoa.cz/" target="_blank" rel="noopener">DISOA</a></li>
+                <li><a href="https://www.instagram.com/tisicikoruna/" target="_blank" rel="noopener">Tisícikoruna</a></li>
+                <li><a href="https://www.e-kafe.cz/" target="_blank" rel="noopener">e-kafe.cz</a></li>
+                <li><a href="#relax-zen">Relax Zen</a></li>
+            </ul>
         </section>
 
         <!-- ==================== SERVICES SECTION ==================== -->
