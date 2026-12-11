@@ -19,7 +19,7 @@ const observerCallback = (entries) => {
       // Set active link in nav
       let activeId = "";
       if (sectionId === "domu") activeId = "home-button";
-      if (sectionId === "o-mne") activeId = "about-button";
+      if (sectionId === "sluzby") activeId = "services-button";
       if (sectionId === "portfolio" || sectionId === "relax-zen") activeId = "portfolio-button";
       if (sectionId === "kontakt") activeId = "contact-button";
 
@@ -223,7 +223,7 @@ window.addEventListener("load", () => {
   // --- MAIN NAVIGATION ---
   const navMap = {
     "home-button": "#domu",
-    "about-button": "#o-mne",
+    "services-button": "#sluzby",
     "portfolio-button": "#portfolio",
     "contact-button": "#kontakt"
   };
